@@ -1,0 +1,3 @@
+* Clear button
+* Text selection handles follow your finger
+* Selecting text near the screen edge no longer goes back

@@ -81,6 +81,7 @@ class MainActivity : ComponentActivity() {
                             colors = viewModel.colors,
                             rotation = viewModel.rotation,
                             onTextChange = viewModel::changeText,
+                            onClear = viewModel::clearText,
                             onDisplay = {
                                 viewModel.display()
                                 navController.navigate(DisplayRoute)

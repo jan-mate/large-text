@@ -85,6 +85,16 @@ class AppViewModelTest {
     }
 
     @Test
+    fun clearTextEmptiesAndSavesButKeepsHistory() {
+        val viewModel = viewModel()
+        viewModel.display()
+        viewModel.clearText()
+        assertEquals(TextFieldValue(""), viewModel.text)
+        assertEquals("", repository.settings.value.lastText)
+        assertEquals(listOf("saved"), history.items.value.map { it.text })
+    }
+
+    @Test
     fun displayAddsTextToHistory() {
         val viewModel = viewModel()
         viewModel.display()

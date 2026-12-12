@@ -64,6 +64,8 @@ class AppViewModel(
         save()
     }
 
+    fun clearText() = changeText(TextFieldValue(""))
+
     fun selectAll() {
         text = text.copy(selection = TextRange(0, text.text.length))
     }

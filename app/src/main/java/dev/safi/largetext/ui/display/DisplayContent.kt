@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.unit.IntSize
 import dev.safi.largetext.data.AppFont
 import dev.safi.largetext.data.DisplayColors
@@ -33,12 +34,19 @@ fun DisplaySurface(
     font: AppFont,
     colors: DisplayColors,
     modifier: Modifier = Modifier,
+    fitSize: IntSize? = null,
     content: @Composable (fittedStyle: TextStyle, textModifier: Modifier) -> Unit,
 ) {
     FittedBox(
         text = text,
-        style = TextStyle(fontFamily = font.fontFamily, textAlign = TextAlign.Center, color = colors.textColor),
+        style = TextStyle(
+            fontFamily = font.fontFamily,
+            textAlign = TextAlign.Center,
+            color = colors.textColor,
+            textMotion = TextMotion.Animated,
+        ),
         modifier = modifier.fillMaxSize().background(colors.backgroundColor),
+        fitSize = fitSize,
         content = content,
     )
 }

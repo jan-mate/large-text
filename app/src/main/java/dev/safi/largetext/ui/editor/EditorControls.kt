@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.History
@@ -28,6 +29,8 @@ import dev.safi.largetext.ui.display.backgroundColor
 import dev.safi.largetext.ui.display.textColor
 import dev.safi.largetext.ui.fontFamily
 
+private val ControlWidth = 40.dp
+
 @Composable
 fun EditorControls(
     font: AppFont,
@@ -38,13 +41,13 @@ fun EditorControls(
     onOpenColors: () -> Unit,
     onCycleRotation: () -> Unit,
 ) {
-    IconButton(onClick = onOpenHistory) {
+    IconButton(onClick = onOpenHistory, modifier = Modifier.width(ControlWidth)) {
         Icon(Icons.Outlined.History, contentDescription = "History")
     }
-    IconButton(onClick = onOpenFonts, modifier = Modifier.semantics { contentDescription = "Font" }) {
+    IconButton(onClick = onOpenFonts, modifier = Modifier.width(ControlWidth).semantics { contentDescription = "Font" }) {
         Text("Aa", fontFamily = font.fontFamily, fontSize = 22.sp)
     }
-    IconButton(onClick = onOpenColors, modifier = Modifier.semantics { contentDescription = "Colors" }) {
+    IconButton(onClick = onOpenColors, modifier = Modifier.width(ControlWidth).semantics { contentDescription = "Colors" }) {
         val shape = RoundedCornerShape(4.dp)
         Box(
             Modifier.size(28.dp).background(colors.backgroundColor, shape).border(1.dp, OutlineGrey, shape),
@@ -53,7 +56,7 @@ fun EditorControls(
             Text("A", color = colors.textColor, fontSize = 18.sp)
         }
     }
-    IconButton(onClick = onCycleRotation) {
+    IconButton(onClick = onCycleRotation, modifier = Modifier.width(ControlWidth)) {
         val icon = when (rotation) {
             RotationMode.Landscape -> Icons.Outlined.StayCurrentLandscape
             RotationMode.Portrait -> Icons.Outlined.StayCurrentPortrait
